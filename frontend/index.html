@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Biblioteca</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>BiblioTech</h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <span class="stat-number" id="totalLibros">0</span>
+                            <span class="stat-label">Libros</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-pen"></i>
+                        <div>
+                            <span class="stat-number" id="totalAutores">0</span>
+                            <span class="stat-label">Autores</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hand-holding-hand"></i>
+                        <div>
+                            <span class="stat-number" id="totalPrestamos">0</span>
+                            <span class="stat-label">Préstamos Activos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#" class="nav-link active" data-section="libros">
+                    <i class="fas fa-book"></i> Libros
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="autores">
+                    <i class="fas fa-user-pen"></i> Autores
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="prestamos">
+                    <i class="fas fa-hand-holding-hand"></i> Préstamos
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="container">
+            <!-- SECCIÓN LIBROS -->
+            <section id="section-libros" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> Gestión de Libros</h2>
+                    <button class="btn btn-primary" onclick="openModal('modalLibro')">
+                        <i class="fas fa-plus"></i> Agregar Libro
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchLibros" placeholder="Buscar libros por título, autor o ISBN...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>ISBN</th>
+                                <th>Año</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaLibros">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> Cargando...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECCIÓN AUTORES -->
+            <section id="section-autores" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-pen"></i> Gestión de Autores</h2>
+                    <button class="btn btn-primary" onclick="openModal('modalAutor')">
+                        <i class="fas fa-plus"></i> Agregar Autor
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchAutores" placeholder="Buscar autores por nombre o nacionalidad...">
+                </div>
+
+                <div class="cards-grid" id="autoresGrid">
+                    <div class="loading-card">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando autores...
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN PRÉSTAMOS -->
+            <section id="section-prestamos" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-hand-holding-hand"></i> Gestión de Préstamos</h2>
+                    <button class="btn btn-primary" onclick="openModal('modalPrestamo')">
+                        <i class="fas fa-plus"></i> Nuevo Préstamo
+                    </button>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Todos</button>
+                    <button class="filter-tab" data-filter="active">Activos</button>
+                    <button class="filter-tab" data-filter="returned">Devueltos</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Libro</th>
+                                <th>Usuario</th>
+                                <th>Fecha Préstamo</th>
+                                <th>Fecha Devolución</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPrestamos">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> Cargando...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book-open"></i> BiblioTech</h3>
+                    <p>Sistema de gestión bibliotecaria moderno y eficiente</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#">Acerca de</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Ayuda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@bibliotech.com</p>
+                    <p><i class="fas fa-phone"></i> +54 381 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BiblioTech. Sistema desarrollado para Segundo Parcial - Programación Web</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALES -->
+    
+    <!-- Modal Libro -->
+    <div id="modalLibro" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-book"></i> <span id="tituloModalLibro">Agregar Libro</span></h3>
+                <button class="close-btn" onclick="closeModal('modalLibro')">&times;</button>
+            </div>
+            <form id="formLibro">
+                <input type="hidden" id="libroId">
+                <div class="form-group">
+                    <label for="libroTitulo"><i class="fas fa-heading"></i> Título</label>
+                    <input type="text" id="libroTitulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="libroAutor"><i class="fas fa-user"></i> Autor</label>
+                    <select id="libroAutor" required>
+                        <option value="">Seleccione un autor...</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="libroISBN"><i class="fas fa-barcode"></i> ISBN</label>
+                        <input type="text" id="libroISBN" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="libroAño"><i class="fas fa-calendar"></i> Año</label>
+                        <input type="number" id="libroAño" min="1000" max="2025" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="libroDisponible" checked>
+                        <span>Disponible para préstamo</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalLibro')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Autor -->
+    <div id="modalAutor" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-pen"></i> <span id="tituloModalAutor">Agregar Autor</span></h3>
+                <button class="close-btn" onclick="closeModal('modalAutor')">&times;</button>
+            </div>
+            <form id="formAutor">
+                <input type="hidden" id="autorId">
+                <div class="form-group">
+                    <label for="autorNombre"><i class="fas fa-user"></i> Nombre Completo</label>
+                    <input type="text" id="autorNombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="autorNacionalidad"><i class="fas fa-flag"></i> Nacionalidad</label>
+                    <input type="text" id="autorNacionalidad" required>
+                </div>
+                <div class="form-group">
+                    <label for="autorFecha"><i class="fas fa-calendar"></i> Fecha de Nacimiento</label>
+                    <input type="date" id="autorFecha" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalAutor')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Préstamo -->
+    <div id="modalPrestamo" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-hand-holding-hand"></i> Nuevo Préstamo</h3>
+                <button class="close-btn" onclick="closeModal('modalPrestamo')">&times;</button>
+            </div>
+            <form id="formPrestamo">
+                <div class="form-group">
+                    <label for="prestamoLibro"><i class="fas fa-book"></i> Libro</label>
+                    <select id="prestamoLibro" required>
+                        <option value="">Seleccione un libro...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="prestamoUsuario"><i class="fas fa-user"></i> Nombre del Usuario</label>
+                    <input type="text" id="prestamoUsuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="prestamoFecha"><i class="fas fa-calendar"></i> Fecha de Préstamo</label>
+                    <input type="date" id="prestamoFecha" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalPrestamo')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Registrar Préstamo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
